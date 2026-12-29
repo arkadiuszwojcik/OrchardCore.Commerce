@@ -1,4 +1,3 @@
-using Fluid;
 using Lombiq.HelpfulLibraries.OrchardCore.Users;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
@@ -58,8 +57,6 @@ public class Startup : StartupBase
         services.AddSiteDisplayDriver<StripeApiSettingsDisplayDriver>();
 
         services.AddScoped<IOrderContentTypeDefinitionExclusionProvider, StripeOrderContentTypeDefinitionExclusionProvider>();
-
-        services.Configure<TemplateOptions>(option => option.MemberAccessStrategy.Register<StripePaymentProviderData>());
 
         services.AddContentSecurityPolicyProvider<StripeContentSecurityPolicyProvider>();
 

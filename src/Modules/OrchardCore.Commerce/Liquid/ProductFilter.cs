@@ -24,8 +24,8 @@ public class ProductFilter : ILiquidFilter
         if (input.Type is not (FluidValues.String or FluidValues.Object)) return NilValue.Instance;
 
         var sku = input.Type == FluidValues.String
-            ? input.ToStringValue()
-            : input.ToObjectValue() switch
+            ? input.ToStringValue(context)
+            : input.ToObjectValue(context) switch
             {
                 OrderLineItem orderLineItem => orderLineItem.ProductSku,
                 OrderLineItemViewModel orderLineItemViewModel => orderLineItemViewModel.ProductSku,
@@ -39,7 +39,7 @@ public class ProductFilter : ILiquidFilter
 
         return string.IsNullOrWhiteSpace(sku)
             ? NilValue.Instance
-            : new ObjectValue((await _productService.GetProductAsync(sku))?.ContentItem);
+            : FluidValue.Create((await _productService.GetProductAsync(sku))?.ContentItem, context.Options);
     }
 
     private static string GetSkuFromJsonObject(JsonObject jObject)

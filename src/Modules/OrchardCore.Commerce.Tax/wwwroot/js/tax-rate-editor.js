@@ -3,11 +3,12 @@ document.querySelectorAll('.taxRateSettings').forEach((element) => {
         element.style.setProperty('--tax-address-display', value ? 'none' : 'table-cell');
     }
 
-    const vue = new window.Vue({
-        el: element,
-        data: {
-            hideAddressColumns: true,
-            rates: JSON.parse(element.getAttribute('data-rates')),
+    const vue = window.Vue.createApp({
+        data() {
+            return {
+                hideAddressColumns: true,
+                rates: JSON.parse(element.getAttribute('data-rates')),
+            };
         },
         computed: {
             json: (self) => JSON.stringify(self.rates),
@@ -22,7 +23,7 @@ document.querySelectorAll('.taxRateSettings').forEach((element) => {
                 hideAddressVisibility(value);
             },
         },
-    });
+    }).mount(element);
 
     hideAddressVisibility(vue.hideAddressColumns);
 });

@@ -11,6 +11,6 @@ public class AmountConverterFilter : ILiquidFilter
 {
     public ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context) =>
         input is { Type: FluidValues.Object }
-            ? new(new ObjectValue(JObject.FromObject(input.ToObjectValue()).ToObject<Amount>()))
+            ? new(FluidValue.Create(JObject.FromObject(input.ToObjectValue(context)).ToObject<Amount>(), context.Options))
             : new(input);
 }

@@ -23,12 +23,12 @@ public class OrderPartToOrderSummaryLiquidFilter : ILiquidFilter
         _orderLineItemService = orderLineItemService;
 
     public ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context) =>
-        input?.ToObjectValue() is { } objectOrderPart &&
+        input?.ToObjectValue(context) is { } objectOrderPart &&
         JObject.FromObject(objectOrderPart).ToObject<OrderPart>() is { } orderPart
-            ? ProcessInnerAsync(orderPart)
+            ? ProcessInnerAsync(orderPart, context)
             : input;
 
-    private async ValueTask<FluidValue> ProcessInnerAsync(OrderPart orderPart)
+    private async ValueTask<FluidValue> ProcessInnerAsync(OrderPart orderPart, LiquidTemplateContext context)
     {
         var viewModels = (await _orderLineItemService
             .CreateOrderLineItemViewModelsAndTotalAsync(orderPart.LineItems, orderPart))
@@ -36,7 +36,7 @@ public class OrderPartToOrderSummaryLiquidFilter : ILiquidFilter
 
         if (viewModels == null || viewModels.Count == 0)
         {
-            return new ObjectValue(new JsonArray());
+            return FluidValue.Create(new JsonArray(), context.Options);
         }
 
         var subTotal = viewModels
@@ -58,7 +58,7 @@ public class OrderPartToOrderSummaryLiquidFilter : ILiquidFilter
             })
             .ToList();
 
-        return new ObjectValue(JArray.FromObject(expandedViewModels));
+        return FluidValue.Create(JArray.FromObject(expandedViewModels), context.Options);
     }
 
     private static decimal Round(decimal value, OrderLineItemViewModel viewModel) =>

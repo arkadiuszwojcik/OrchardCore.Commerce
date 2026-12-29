@@ -1,4 +1,3 @@
-using Fluid;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OrchardCore.Commerce.Abstractions.Fields;
@@ -26,12 +25,6 @@ public class Startup : StartupBase
     {
         services.AddTransient<IConfigureOptions<ResourceManagementOptions>, ResourceManagementOptionsConfiguration>();
         services.AddScoped<IFieldsOnlyDisplayManager, FieldsOnlyDisplayManager>();
-
-        services.Configure<TemplateOptions>(option =>
-        {
-            option.MemberAccessStrategy.Register<PriceField>();
-            option.MemberAccessStrategy.Register<PriceFieldDisplayViewModel>();
-        });
 
         // Price Field
         services.AddContentField<PriceField>()

@@ -177,21 +177,12 @@ public class Startup : StartupBase
         services.AddScoped<IDataMigration, PageMigrations>();
 
         // Exposing models to liquid templates
-        services.Configure<TemplateOptions>(option =>
+        services.Configure<TemplateOptionsBuilder>(builder =>
+            builder.ConfigureMemberAccess(strategy =>
             {
-                option.MemberAccessStrategy.Register<ShoppingCartViewModel>();
-                option.MemberAccessStrategy.Register<ShoppingCartCellViewModel>();
-                option.MemberAccessStrategy.Register<ShoppingCartLineViewModel>();
-                option.MemberAccessStrategy.Register<CheckoutViewModel>();
-                option.MemberAccessStrategy.Register<OrderPartViewModel>();
-                option.MemberAccessStrategy.Register<OrderLineItemViewModel>();
-                option.MemberAccessStrategy.Register<AddressFieldEditorViewModel>();
-                option.MemberAccessStrategy.Register<OrderPart>();
-                option.MemberAccessStrategy.Register<AddressField>();
-                option.MemberAccessStrategy.Register<Abstractions.Models.Payment>();
-                option.MemberAccessStrategy.Register<Amount, string>((obj, _) => obj.ToString());
-                option.MemberAccessStrategy.Register<Amount, decimal>((obj, _) => obj.Value);
-            })
+                strategy.Register<Amount, string>((obj, _) => obj.ToString());
+                strategy.Register<Amount, decimal>((obj, _) => obj.Value);
+            }))
             // Liquid filter to convert JsonNode value to Amount struct in liquid.
             .AddLiquidFilter<AmountConverterFilter>("amount")
             // Liquid filter to convert string, JToken or various models with "ProductSku" properties int an SKU and

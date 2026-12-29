@@ -1,0 +1,11 @@
+<Project>
+  <!-- Lombiq.Analyzers injects Meziantou.Analyzer via a NuGet .props file after restore; replace it here so it is
+       present in the restore graph without causing NU1504 duplicates (required by C# Dev Kit's ProjectDataBuild). -->
+  <ItemGroup Condition="!Exists($(LombiqAnalyzersPath))">
+    <PackageReference Remove="Meziantou.Analyzer" />
+    <PackageReference Include="Meziantou.Analyzer">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers;</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

@@ -60,7 +60,12 @@ public class ProductListService : IProductListService
         }
 
         var totalItemCount = await query.CountAsync();
-        var contentItems = await query.PaginateAsync(filterParameters.Pager.Page - 1, filterParameters.Pager.PageSize);
+        var pageIndex = Math.Max(0, filterParameters.Pager.Page - 1);
+        var pageSize = filterParameters.Pager.PageSize;
+        var contentItems = await query
+            .Skip(pageIndex * pageSize)
+            .Take(pageSize)
+            .ListAsync();
 
         return new ProductList
         {

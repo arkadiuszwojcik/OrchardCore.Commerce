@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
     <IsPackable>false</IsPackable>
-    <OrchardCoreVersion>3.0.1</OrchardCoreVersion>
+    <OrchardCoreVersion>4.0.0-preview-19280</OrchardCoreVersion>
     <!-- "Project" references the Kytrixlabs.Commerce.Shipping.* modules from the sibling Kytrixlabs.Commerce repository
          (see KytrixlabsCommerceRoot in Directory.Build.props), "Package" uses their NuGet packages. Defaults to
          "Project" when that repository exists. Override with e.g. -p:KytrixlabsCommerceReferenceMode=Package. -->

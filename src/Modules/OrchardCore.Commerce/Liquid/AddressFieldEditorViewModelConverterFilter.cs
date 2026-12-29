@@ -12,11 +12,11 @@ public class AddressFieldEditorViewModelConverterFilter : ILiquidFilter
 {
     public ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context)
     {
-        if (input?.ToObjectValue() is not CheckoutViewModel checkoutViewModel) return new ValueTask<FluidValue>(input);
+        if (input?.ToObjectValue(context) is not CheckoutViewModel checkoutViewModel) return new ValueTask<FluidValue>(input);
 
-        var cityName = arguments["city_name"].Or(arguments.At(1)).ToStringValue();
+        var cityName = arguments["city_name"].Or(arguments.At(1)).ToStringValue(context);
 
-        if (arguments["address_field"].Or(arguments.At(0)).ToObjectValue() is not AddressField addressField ||
+        if (arguments["address_field"].Or(arguments.At(0)).ToObjectValue(context) is not AddressField addressField ||
             string.IsNullOrEmpty(cityName)) return new ValueTask<FluidValue>(input);
 
         var viewModel = new AddressFieldEditorViewModel
@@ -27,6 +27,6 @@ public class AddressFieldEditorViewModelConverterFilter : ILiquidFilter
             Provinces = checkoutViewModel.Provinces,
         };
 
-        return new ValueTask<FluidValue>(new ObjectValue(viewModel));
+        return new ValueTask<FluidValue>(FluidValue.Create(viewModel, context.Options));
     }
 }

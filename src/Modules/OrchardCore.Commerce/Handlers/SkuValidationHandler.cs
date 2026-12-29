@@ -65,11 +65,11 @@ public class SkuValidationHandler : ContentPartHandler<ProductPart>
             return;
         }
 
-        var alreadyExisting = await _session
+        IReadOnlyList<ContentItem> alreadyExisting = [.. await _session
             .Query<ContentItem, ProductPartIndex>(index =>
                 index.Sku == part.Sku &&
                 index.ContentItemId != part.ContentItem.ContentItemId)
-            .ListReadOnlyAsync();
+            .ListAsync()];
 
         var resolvers = _duplicateSkuResolvers.AsList();
         for (var i = 0; i < resolvers.Count && alreadyExisting.Count > 0; i++)

@@ -28,13 +28,13 @@ public class AmountToStringLiquidFilter : ILiquidFilter
         switch (input.Type)
         {
             case FluidValues.Number:
-                var currencyCode = arguments["currency"].Or(arguments.At(1))?.ToStringValue() ??
+                var currencyCode = arguments["currency"].Or(arguments.At(1))?.ToStringValue(context) ??
                                    (await _siteService.GetSettingsAsync<CurrencySettings>()).CurrentDisplayCurrency;
                 var currency = _currencyProvider.GetCurrency(currencyCode);
-                amount = new(input.ToNumberValue(), currency);
+                amount = new(input.ToNumberValue(context), currency);
                 break;
             case FluidValues.Object:
-                amount = JObject.FromObject(input.ToObjectValue()).ToObject<Amount>();
+                amount = JObject.FromObject(input.ToObjectValue(context)).ToObject<Amount>();
                 break;
             case FluidValues.Array:
             case FluidValues.Blank:
@@ -52,9 +52,9 @@ public class AmountToStringLiquidFilter : ILiquidFilter
         var text = amount.ToString();
         if (arguments["dot"] is { Type: FluidValues.String } dot)
         {
-            text = text.Replace(".", dot.ToStringValue());
+            text = text.Replace(".", dot.ToStringValue(context));
         }
 
-        return new StringValue(text);
+        return StringValue.Create(text);
     }
 }
